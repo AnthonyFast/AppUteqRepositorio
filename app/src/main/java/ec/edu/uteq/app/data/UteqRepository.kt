@@ -12,11 +12,16 @@ import kotlinx.coroutines.withContext
 object UteqRepository {
 
     private const val LIMITE = 10L
+
+    /** Solo se muestran las noticias publicadas en la página oficial de la UTEQ. */
+    private const val PREFIJO_NOTICIA_OFICIAL = "https://www.uteq.edu.ec/es/comunicacion/noticia/"
+
     private val supabase get() = SupabaseClient.client
 
     suspend fun obtenerNoticias(): List<Noticia> = withContext(Dispatchers.IO) {
         supabase.from("noticias")
             .select {
+                filter { like("enlace", "$PREFIJO_NOTICIA_OFICIAL%") }
                 order("fecha_publicacion", Order.DESCENDING)
                 order("id", Order.DESCENDING)
                 limit(LIMITE)
