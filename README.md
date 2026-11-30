@@ -88,11 +88,12 @@ create policy "lectura publica" on public.revistas       for select to anon usin
 La app muestra solo contenido oficial, filtrado por enlace:
 
 - **Noticias:** `https://www.uteq.edu.ec/es/comunicacion/noticia/...`
-- **Videos:** `https://www.youtube.com/watch?v=...` o `https://www.youtube.com/shorts/...` (canal @UTEQCHANNEL)
+- **Videos:** resúmenes semanales (#RSN) del canal @UTEQCHANNEL, publicados como Shorts: `https://www.youtube.com/shorts/...`
 - **Revistas:** PDF en `https://www.uteq.edu.ec/revista-uteq/...`
 
 El script [`supabase/imagenes_reales.sql`](supabase/imagenes_reales.sql) carga las portadas y PDF reales
-de la revista y pasa las miniaturas de los videos a alta resolución. Se ejecuta en el *SQL Editor* de Supabase.
+de la revista, añade los 10 resúmenes semanales más recientes (RSN 316–325) y pasa las miniaturas de los
+videos a alta resolución. Se ejecuta en el *SQL Editor* de Supabase.
 
 ## Capturas
 

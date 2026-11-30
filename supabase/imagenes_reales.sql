@@ -65,7 +65,35 @@ update public.videos_youtube
  where imagen_url like 'https://img.youtube.com/vi/%/hqdefault.jpg';
 
 -- ----------------------------------------------------------------------------
--- Comprobación: 10 revistas con portada .webp y PDF, y videos con maxres.
+-- 3) RESÚMENES SEMANALES: los 10 "Resumen Semanal de Noticias" más recientes
+--    (RSN 316 a 325) del canal oficial @UTEQCHANNEL. Son Shorts; la app
+--    muestra en "Videos" solo los enlaces /shorts/. No se duplican si el
+--    script se ejecuta otra vez.
+-- ----------------------------------------------------------------------------
+insert into public.videos_youtube (titulo, imagen_url, fecha_publicacion, enlace)
+select v.titulo,
+       'https://i.ytimg.com/vi/' || v.video_id || '/maxresdefault.jpg',
+       v.fecha::date,
+       'https://www.youtube.com/shorts/' || v.video_id
+  from (values
+        ('RSN 325 · Aniversarios FCS y FCP',                                                  '2026-11-25', '5vVgZ-rJEp8'),
+        ('RSN 324 · X Cohorte de imposición de cofias y brazales',                            '2026-11-16', 'mi7r_WqiOZY'),
+        ('RSN 323 · UTEQ promueve la prevención de enfermedades en época de lluvias',         '2026-11-10', 'duByTit-264'),
+        ('RSN 322 · ¡Bienvenidos al nuevo periodo académico!',                                '2026-10-26', '44zMEJMNO7s'),
+        ('RSN 321 · Graduadas forman parte del programa internacional TOP de la Ohio State University', '2026-10-20', '5rAm0SeKdeI'),
+        ('RSN 320 · UTEQ fortalece su estrategia de internacionalización',                    '2026-10-12', 'd6tGpG1xR5k'),
+        ('RSN 319 · Vínculos de cooperación académica',                                       '2026-10-05', '8oNWgmnaZLo'),
+        ('RSN 318 · Ya tenemos fechas de matrículas',                                         '2026-09-28', '3gaTOOwXH-I'),
+        ('RSN 317 · UTEQ rumbo a la internacionalización',                                    '2026-09-22', 'zXYDwmMsVQs'),
+        ('RSN 316 · La Facultad de Ciencias de la Ingeniería conmemoró su décimo octavo aniversario', '2026-09-15', 'zYzkZEFmxHw')
+       ) as v(titulo, fecha, video_id)
+ where not exists (
+        select 1 from public.videos_youtube y
+         where y.enlace = 'https://www.youtube.com/shorts/' || v.video_id
+ );
+
+-- ----------------------------------------------------------------------------
+-- Comprobación: 10 revistas con portada .webp y PDF, y los 10 resúmenes RSN.
 -- ----------------------------------------------------------------------------
 select id, titulo, anio, mes, imagen_url, enlace
   from public.revistas
@@ -75,7 +103,6 @@ select id, titulo, anio, mes, imagen_url, enlace
 
 select id, titulo, fecha_publicacion, imagen_url
   from public.videos_youtube
- where enlace like 'https://www.youtube.com/%'
-   and enlace not like '%/results?%'
+ where enlace like 'https://www.youtube.com/shorts/%'
  order by fecha_publicacion desc, id desc
  limit 10;
