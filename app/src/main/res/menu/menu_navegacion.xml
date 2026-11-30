@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_noticias"
+        android:icon="@drawable/ic_nav_noticias"
+        android:title="@string/nav_noticias" />
+    <item
+        android:id="@+id/nav_videos"
+        android:icon="@drawable/ic_nav_videos"
+        android:title="@string/nav_videos" />
+    <item
+        android:id="@+id/nav_revistas"
+        android:icon="@drawable/ic_nav_revistas"
+        android:title="@string/nav_revistas" />
+</menu>

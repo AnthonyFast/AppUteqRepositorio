@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">UTEQ Informa</string>
+
+    <!-- Navegación -->
+    <string name="nav_noticias">Noticias</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_revistas">Revista</string>
+    <string name="pie">UTEQ 2026</string>
+
+    <!-- Encabezados -->
+    <string name="logo_uteq">Logo de la UTEQ</string>
+    <string name="uteq">UTEQ</string>
+    <string name="uteq_nombre">UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO</string>
+    <string name="uteq_lema">Avanzamos junto a ti</string>
+    <string name="noticias">Noticias</string>
+    <string name="revista">Revista</string>
+
+    <!-- Ítems -->
+    <string name="publicada_el">Publicada el: %1$s</string>
+    <string name="publicado_el">Publicado el: %1$s</string>
+    <string name="leer_noticia"><u>Leer noticia completa</u></string>
+    <string name="reproducir_video">Reproducir video</string>
+
+    <!-- Estados y errores -->
+    <string name="lista_vacia">No hay publicaciones por ahora.</string>
+    <string name="error_carga">No se pudo cargar la información: %1$s</string>
+    <string name="error_carga_corto">No se pudo cargar la información.\nRevisa tu conexión a Internet.</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="error_enlace_vacio">Esta publicación no tiene enlace.</string>
+    <string name="error_sin_app">No hay una aplicación para abrir este enlace.</string>
+</resources>

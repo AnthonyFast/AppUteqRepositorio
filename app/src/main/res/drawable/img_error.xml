@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imagen de error de Glide cuando la portada no se puede descargar -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/placeholder" />
+            <!-- Tamaño de referencia: evita que centerCrop estire el icono -->
+            <size android:width="320dp" android:height="200dp" />
+        </shape>
+    </item>
+    <item
+        android:width="48dp"
+        android:height="48dp"
+        android:drawable="@drawable/ic_imagen_rota"
+        android:gravity="center" />
+</layer-list>

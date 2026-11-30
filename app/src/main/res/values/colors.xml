@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores institucionales UTEQ -->
+    <color name="uteq_green">#0B7A3B</color>
+    <color name="uteq_green_dark">#075A2B</color>
+    <color name="uteq_green_light">#DDEFE3</color>
+    <color name="uteq_green_title">#4CAF50</color>
+    <color name="uteq_gold">#C9A227</color>
+    <color name="uteq_gold_light">#F6EBC4</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Apoyo -->
+    <color name="fondo">#FFFFFF</color>
+    <color name="texto_principal">#3A3A3A</color>
+    <color name="texto_secundario">#6B6B6B</color>
+    <color name="divisor">#DCDCDC</color>
+    <color name="enlace">#4B3FA0</color>
+    <color name="icono_azul">#2F3ED3</color>
+    <color name="rojo_video">#E62117</color>
+    <color name="placeholder">#EEF2EF</color>
+    <color name="placeholder_icono">#A7B5AB</color>
+
+    <!-- Colores por categoría de noticia -->
+    <color name="cat_institucional">#5B9A3C</color>
+    <color name="cat_academica">#C2C214</color>
+    <color name="cat_investigacion">#1F7A8C</color>
+    <color name="cat_vinculacion">#E08A1E</color>
+    <color name="cat_deportes">#C62828</color>
+    <color name="cat_cultura">#8E44AD</color>
+</resources>
