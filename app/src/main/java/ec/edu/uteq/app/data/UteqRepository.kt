@@ -16,6 +16,13 @@ object UteqRepository {
     /** Solo se muestran las noticias publicadas en la página oficial de la UTEQ. */
     private const val PREFIJO_NOTICIA_OFICIAL = "https://www.uteq.edu.ec/es/comunicacion/noticia/"
 
+    /** Solo videos con enlace directo a YouTube (watch o shorts), no búsquedas de ejemplo. */
+    private const val PREFIJO_VIDEO = "https://www.youtube.com/watch?v="
+    private const val PREFIJO_SHORT = "https://www.youtube.com/shorts/"
+
+    /** Solo las ediciones publicadas en la web de la UTEQ (PDF oficial). */
+    private const val PREFIJO_REVISTA_OFICIAL = "https://www.uteq.edu.ec/revista-uteq/"
+
     private val supabase get() = SupabaseClient.client
 
     suspend fun obtenerNoticias(): List<Noticia> = withContext(Dispatchers.IO) {
@@ -32,6 +39,12 @@ object UteqRepository {
     suspend fun obtenerVideos(): List<VideoYoutube> = withContext(Dispatchers.IO) {
         supabase.from("videos_youtube")
             .select {
+                filter {
+                    or {
+                        like("enlace", "$PREFIJO_VIDEO%")
+                        like("enlace", "$PREFIJO_SHORT%")
+                    }
+                }
                 order("fecha_publicacion", Order.DESCENDING)
                 order("id", Order.DESCENDING)
                 limit(LIMITE)
@@ -42,6 +55,7 @@ object UteqRepository {
     suspend fun obtenerRevistas(): List<Revista> = withContext(Dispatchers.IO) {
         supabase.from("revistas")
             .select {
+                filter { like("enlace", "$PREFIJO_REVISTA_OFICIAL%") }
                 order("anio", Order.DESCENDING)
                 order("mes", Order.DESCENDING)
                 limit(LIMITE)
